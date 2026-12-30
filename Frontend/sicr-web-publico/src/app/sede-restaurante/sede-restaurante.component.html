@@ -1,0 +1,58 @@
+<ngx-spinner bdColor = "rgba(0, 0, 0, 0.8)" size = "medium" color = "#fff" type = "ball-atom" [fullScreen] = "true"><p style="color: white" > Cargando... </p></ngx-spinner>
+<a class="link-text">
+  <img src="assets/img/logo.jpg" alt="Logo del restaurante" class="logo-img">
+  <h3 class="sede-title">{{ sede.nombre }}</h3>
+  <p class="sede-address">{{ sede.direccion }}</p>
+</a>
+<div class="separator"></div>
+
+<div class="title-container">
+    <button  [routerLink]="['/reservar', sede.id]" class="button-secundario "[hidden]="user==null">Reservar</button>
+    <button class="carrito-button floating-button" (click)="procederCompra()">
+      <img class="carrito-button btn" src="assets/img/carrito.png" alt="Carrito de compras">
+    </button>
+  <ng-container *ngFor="let categoria of categorias;">
+    <div class="category-divider">
+    
+    <div class="divider-line"></div>
+    <div class="divider-content">{{ categoria.nombre }}</div>
+    <div class="divider-line"></div>
+  </div>
+    <div class="sede-row">
+      <ng-container *ngFor="let producto of categoria.productos; let i = index;">
+        <div class="sede-card" [ngClass]="{'break-row': i % 5 === 0 && i !== 0}">
+          <a class="link-text2">
+            <h3 class="prod-title">{{ producto.nombre }}</h3>
+            <p class="prod-address">${{ producto.precio }}</p>
+          </a>
+          <button class="carrito-button" (click)="agregarCarrito(producto)">
+            <img class="carrito-button" src="assets/img/carrito.png" alt="Carrito de compras">
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>
+
+<div class="modal-container" [ngClass]="{ 'modal-open': showModal }">
+  <div class="modal-content">
+    <h2>Resumen Compra</h2>
+    <hr>
+    <p><strong>Usuario: </strong>LOGIN</p>
+    <p><strong>Sede Restaurante: </strong>{{sede.nombre}}</p>
+    <p><strong>Direccion Sede Restaurante: </strong>{{sede.direccion}}</p>
+    <p><strong>Fecha Pedido: </strong>{{realizarPedidoDTO.fecha | date:"YYYY-MM-dd"}}</p>
+    <p><strong>Lista de productos: </strong></p>
+    <ul>
+      <li *ngFor="let prod of productosCarritosNombreCant"><strong>Nombre: </strong>{{prod.name}} <strong> Cantidad: </strong>{{prod.cant}}</li>
+    </ul>
+    <p><strong>Subtotal: </strong>{{realizarPedidoDTO.subtotal | currency}}</p>
+    <p><strong>Total: </strong>{{realizarPedidoDTO.total | currency}}</p>
+    <div class="row">
+      <button class="button-secundario" (click)="closeModal()">Cerrar</button>
+      <button class="button-secundario2" (click)="confirmarCompra()" style="margin-left: 5%;">Confirmar compra</button>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

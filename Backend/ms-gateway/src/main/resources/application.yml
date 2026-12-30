@@ -1,0 +1,54 @@
+spring:
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedHeaders: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - DELETE
+              - PUT
+              - OPTIONS
+      routes:
+        - id: route-ms-admon
+          uri: http://169.51.194.59:30774/
+          predicates:
+            - Path=/ms-admon/**
+          filters:
+            - StripPrefix=1
+
+        - id: route-ms-pagos
+          uri: http://localhost:8081/
+          predicates:
+            - Path=/ms-pagos/**
+          filters:
+            - StripPrefix=1
+
+        - id: route-ms-pedidos
+          uri: http://169.51.206.232:30913/
+          predicates:
+            - Path=/ms-pedidos/**
+          filters:
+            - StripPrefix=1
+
+        - id: route-ms-seguridad
+          uri: http://159.122.181.248:31022/
+          predicates:
+            - Path=/ms-seguridad/**
+          filters:
+            - StripPrefix=1
+
+        - id: route-ms-reservas
+          uri: http://169.51.195.252:30177/
+          predicates:
+            - Path=/ms-reservas/**
+          filters:
+            - StripPrefix=1
+
+server:
+  port: 9000
